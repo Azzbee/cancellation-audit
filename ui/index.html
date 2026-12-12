@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancellation audit · Adam Labs</title>
+<style>/*STYLE*/</style></head>
+<body><main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 42 36"><path d="M1 34 19 2h7L8 34Zm12 0 9-16 4 7-5 9ZM28 6l13 28h-8l-9-20Z" fill="currentColor"/></svg>Adam Labs</div><div class="edition">01 &nbsp; / &nbsp; CANCELLATIONS</div><div class="local"><i></i> Offline · v1.0</div></header>
+<noscript>Open in a browser with JavaScript enabled. This checker runs locally.</noscript>
+<section class="hero"><div><h1>Did billing stop on time?</h1>
+<p>Compare cancellation promises with subscription records. Separate paid renewals from scheduled endings and gaps in the evidence.</p></div>
+<div class="hero-actions"><button id="open" class="main">Check local files <span>↗</span></button><button id="sample" hidden>Back to example</button></div></section>
+<section id="files" hidden aria-label="Local checker">
+<h2>Check two local CSV files</h2>
+<p>Use only authorised, pseudonymous exports in the exact format below. Keep names, transcripts, account IDs, payment data and API keys out. Nothing is uploaded or saved by this page.</p>
+<div class="fields">
+<label>01 &nbsp; Promises<input type="file" id="promises" accept=".csv,text/csv"></label>
+<label>02 &nbsp; Billing observations<input type="file" id="billing" accept=".csv,text/csv"></label>
+<label>Independent promise count<input type="number" id="expected" min="1" max="25000" placeholder="e.g. 100" step="1"></label>
+<label>Review cutoff, UTC<input type="text" id="asof" autocomplete="off" spellcheck="false" placeholder="2026-12-12T10:00:00Z"></label>
+</div>
+<details><summary>Format, sample files and evidence rules</summary>
+<p>Download a pair to try with <strong>8</strong> promises at <strong>2026-12-12T10:00:00Z</strong>. Full format and the optional Stripe export converter are in the source kit.</p>
+<div class="flex"><button id="templateP">Promises CSV</button><button id="templateB">Billing CSV</button></div>
+<p>Label what was promised independently, before reviewing billing. Use one random 16–64 character lowercase hexadecimal case token per promise. Reuse it for the same case in the second file. Paste the expected count from the original support system. Use whole-second UTC timestamps and a cutoff at or after the last observation.</p>
+<code>case_token,promised_at,mode,effective_at</code>
+<p>Use immediate with matching times, or period_end with a later promised end. Resolve customer time zones first. Exclude ambiguous wording only under a documented rule and count exclusions separately.</p>
+<code>case_token,observed_at,status,scheduled_at,ended_at,renewal_at,coverage,reversed</code>
+<p>Use Stripe status, a scheduled cancellation time, actual end time and first confirmed paid renewal period start on or after the promised end. Leave absent optional times blank. A final invoice alone is insufficient. Mark coverage complete only after verifying all relevant histories through observation, otherwise incomplete. For subsequent changes use yes, no or unknown. Use one snapshot per case. Maximum 5 MiB and 25,000 rows per file.</p>
+</details>
+<div class="flex"><button id="run" class="main">Run audit</button><button id="clear">Clear files and report</button></div>
+<p id="error" role="alert" hidden></p>
+</section>
+<section id="audit" aria-label="Audit findings">
+<div class="strip"><span id="origin"></span><div class="group" id="versions"><button id="before" aria-pressed="true">Original</button><button id="after" aria-pressed="false">Corrected example</button></div></div>
+<div id="summary" class="summary" aria-label="Filter by verdict"></div>
+<div id="ribbon" aria-hidden="true"></div>
+<div class="meta"><span id="count" aria-live="polite"></span><span id="cutoff"></span></div>
+<div class="workspace"><section class="list" aria-label="Cases"><div class="thead"><span>Row</span><span>Result</span><span>Finding</span></div><div id="rows"></div></section>
+<aside id="detail" aria-live="polite"></aside></div>
+<div id="paper"></div>
+<p id="scope"></p>
+<div class="flex actions"><button id="save">Report JSON</button><button id="share">Counts only · TXT</button><button id="print">Print report</button></div>
+</section>
+<footer><div><h2>Independent cancellation audit</h2><p>€1,000 for one workflow, up to 100 labelled promises and one recheck. Five business days for the initial report after written agreement and complete inputs. Taxes as applicable. No automatic renewal.</p></div>
+<div><div class="kicker">REQUEST A FIT CHECK</div><p>Adam Zeraiki · Adam Labs<br><a href="mailto:adamzeraiki+adamlabs@gmail.com?subject=Cancellation%20audit">adamzeraiki+adamlabs@gmail.com</a><br>Send volume and platform names only.</p></div></footer>
+</main><script>/*ENGINE*/</script><script>
+(()=>{'use strict';const samples=/*EXAMPLES*/;
+/*UI*/
+})();
+</script></body></html>

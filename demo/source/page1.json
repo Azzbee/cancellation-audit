@@ -1,0 +1,82 @@
+{
+  "object": "list",
+  "url": "/v1/subscriptions",
+  "has_more": true,
+  "data": [
+    {
+      "id": "sub_Example1",
+      "object": "subscription",
+      "livemode": false,
+      "created": 1796032800,
+      "status": "canceled",
+      "cancel_at": null,
+      "cancel_at_period_end": false,
+      "canceled_at": 1796119200,
+      "ended_at": 1796119205,
+      "schedule": null,
+      "pause_collection": null,
+      "pending_update": null,
+      "test_clock": null,
+      "items": {
+        "object": "list",
+        "has_more": false,
+        "data": [
+          {
+            "object": "subscription_item",
+            "current_period_end": 1798718400
+          }
+        ]
+      }
+    },
+    {
+      "id": "sub_Example2",
+      "object": "subscription",
+      "livemode": false,
+      "created": 1796032800,
+      "status": "active",
+      "cancel_at": null,
+      "cancel_at_period_end": false,
+      "canceled_at": null,
+      "ended_at": null,
+      "schedule": null,
+      "pause_collection": null,
+      "pending_update": null,
+      "test_clock": null,
+      "items": {
+        "object": "list",
+        "has_more": false,
+        "data": [
+          {
+            "object": "subscription_item",
+            "current_period_end": 1798718400
+          }
+        ]
+      }
+    },
+    {
+      "id": "sub_Example3",
+      "object": "subscription",
+      "livemode": false,
+      "created": 1796032800,
+      "status": "active",
+      "cancel_at": null,
+      "cancel_at_period_end": true,
+      "canceled_at": 1796119200,
+      "ended_at": null,
+      "schedule": null,
+      "pause_collection": null,
+      "pending_update": null,
+      "test_clock": null,
+      "items": {
+        "object": "list",
+        "has_more": false,
+        "data": [
+          {
+            "object": "subscription_item",
+            "current_period_end": 1798718400
+          }
+        ]
+      }
+    }
+  ]
+}

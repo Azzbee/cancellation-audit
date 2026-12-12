@@ -1,0 +1,7 @@
+subscription_id,checked_through,renewal_at,coverage,reversed
+sub_Example1,2026-12-12T10:00:00Z,,complete,no
+sub_Example2,2026-12-12T10:00:00Z,2026-12-03T11:00:00Z,complete,no
+sub_Example3,2026-12-12T10:00:00Z,,complete,no
+sub_Example4,2026-12-12T10:00:00Z,,complete,no
+sub_Example5,2026-12-12T10:00:00Z,,incomplete,unknown
+sub_Example6,2026-12-12T10:00:00Z,,complete,yes

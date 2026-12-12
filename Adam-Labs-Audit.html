@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancellation audit · Adam Labs</title>
+<style>:root{--ink:#172634;--dim:#53616e;--accent:#214bd7;--line:#d6dce1;--bg:#f6f7f8;--flagged:#bc411f;--matched:#0a7158;--review:#895706;--pending:#3a53b5;--mono:ui-monospace,"SF Mono",Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0}main{max-width:1220px;margin:auto;padding:0 4.4% 32px}button,input{font:inherit;color:inherit}button{border:1px solid #c7d0d8;border-radius:6px;cursor:pointer;background:white;font-size:14px;font-weight:550;padding:9px 14px;transition:background .12s}button:hover{background:#edf1fa}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #508efb;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button.main{background:var(--accent);border:1px solid var(--accent);color:white;padding:11px 18px}button.main:hover{background:#173bad}.main span{padding-left:12px}a{color:var(--accent);overflow-wrap:anywhere}[hidden]{display:none!important}
+header,.hero,.strip,.meta,.flex,footer,.brand,.local,.actions,.pager,.hero-actions{display:flex;align-items:center;gap:12px}.flex,.meta,.actions{flex-wrap:wrap}header{min-height:77px;border-bottom:1px solid var(--line);gap:22px}.brand{font-weight:680;letter-spacing:-.8px;font-size:21px;gap:9px}.brand svg{color:var(--accent);width:32px}.edition,.kicker,.local,.meta,.thead,.eyebrow,#origin{font:12px/1.5 var(--mono);letter-spacing:.035em;color:var(--dim)}.local{margin-left:auto;gap:8px;white-space:nowrap}.local i{width:7px;height:7px;background:var(--matched);border-radius:50%}
+.hero{padding:42px 0 34px;justify-content:space-between;align-items:end}.hero-actions{align-items:stretch;flex-direction:column;flex-shrink:0}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13;font-weight:580;letter-spacing:-.034em}h1{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.05em}h2{font-size:24px}h3{font-size:23px;margin:17px 0 9px}p{color:var(--dim);line-height:1.55}.hero p{margin-top:13px;font-size:17px;max-width:650px}
+.strip,.meta{justify-content:space-between;gap:12px}.strip{padding:13px 0;flex-wrap:wrap;border-top:1px solid var(--line)}#origin{font-weight:600;letter-spacing:.06em}.group{display:flex;gap:2px;border-radius:8px;background:#e6e9ee;padding:3px}.group button{background:transparent;border:0;font-size:13px;color:var(--dim);padding:6px 12px}.group button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 3px #1c334d22}
+.summary{display:grid;grid-template-columns:repeat(5,1fr);margin:7px 0 0}.summary button{position:relative;text-align:left;background:transparent;border-radius:0;border:none;border-left:1px solid var(--line);padding:8px 8px 10px 19px;font-size:14px;color:var(--dim)}.summary button:first-child{border:0;padding-left:0}.summary button:hover{background:#e8ecf1}.summary button[aria-pressed=true] .label{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.label{display:flex;align-items:center;gap:7px}.summary strong{font-size:clamp(26px,3vw,39px);color:var(--ink);font-weight:540;display:block;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:3px}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:currentColor;flex-shrink:0}.flagged{color:var(--flagged)}.review{color:var(--review)}.matched{color:var(--matched)}.pending{color:var(--pending)}#ribbon{display:flex;gap:3px;height:6px;border-radius:2px;overflow:hidden;margin:5px 0 17px}#ribbon span{background:currentColor}
+.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;background:white;overflow:hidden}.list{border-right:1px solid var(--line)}.meta{margin-bottom:10px;letter-spacing:0}.row,.thead{display:grid;grid-template-columns:47px 105px 1fr;padding:12px 19px;align-items:center;gap:8px;text-align:left;width:100%;border:0;border-bottom:1px solid #e6eaef;border-radius:0}.thead{background:#f3f5f7;text-transform:uppercase;font-size:11px;letter-spacing:.07em;padding-block:10px}.row{font-weight:450}.row span:first-child{font-family:var(--mono);font-size:12px;color:var(--dim)}.row span:nth-child(2){font-size:13px;font-weight:620}.row:last-child{border-bottom:0}.row[aria-pressed=true]{background:#edf2ff;box-shadow:inset 3px 0 var(--accent)}.row:focus-visible{outline-offset:-3px}.pager{justify-content:center;padding:10px;flex-wrap:wrap}.pager button{padding:5px 10px}.empty{padding:25px}aside{padding:25px 27px;background:#fbfcfe}aside p{font-size:14px;color:#42505f}aside h4{margin:22px 0 5px;font-weight:650;font-size:13px;color:var(--ink)}.eyebrow{letter-spacing:.08em;text-transform:uppercase}aside .support{padding:13px 0;margin-top:18px;border-block:1px solid var(--line)}.support h4{margin-top:0}.support p{font-size:15px;font-family:Georgia,serif;color:#273e58}aside strong{font-weight:600}#scope{font-size:13px;margin:13px 0;max-width:880px}.actions{gap:7px}.actions button{font-size:13px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:25px;align-items:start;gap:10%;justify-content:space-between}footer p{font-size:14px;margin-top:10px}footer>div:first-child{max-width:610px}footer>div:last-child{min-width:255px}.kicker{font-weight:600}#files{border-top:1px solid var(--line);padding:24px 0}#files p{margin-block:10px;max-width:840px}input{display:block;width:100%;border-radius:6px;background:white;border:1px solid #bac6d0;padding:10px;margin-top:5px;min-height:45px}label{min-width:0;font-size:14px;font-weight:550}label input{font-weight:400}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:18px}details{margin:17px 0;font-size:14px}summary{cursor:pointer;color:var(--accent);font-weight:550}code{overflow-wrap:anywhere;color:var(--ink)}#error{color:var(--flagged);font-weight:600}#paper{display:none}
+@media(max-width:850px){.hero{align-items:start;flex-direction:column;padding:27px 0}.hero-actions{flex-direction:row;flex-wrap:wrap}.hero p{font-size:16px}.workspace{grid-template-columns:1.14fr 1fr}.row,.thead{grid-template-columns:32px 72px 1fr;padding-inline:11px}aside{padding:19px}.summary button{padding-left:11px}footer{gap:25px}}
+@media(max-width:675px){.edition{display:none}.workspace,.fields{grid-template-columns:minmax(0,1fr)}.list{border:0;border-bottom:1px solid var(--line)}.summary button{padding:3px 1px;border:0;font-size:12px}.summary .label{display:block}.dot{display:none}.summary strong{font-size:23px}header{gap:4px;min-height:62px}.local{font-size:11px}.row,.thead{grid-template-columns:30px 67px 1fr;padding:11px 10px;gap:5px}.row{font-size:13px}.row span:nth-child(2){font-size:12px}footer{flex-direction:column}main{padding-inline:4%}.meta{gap:2px}.group button{font-size:12px;padding:7px}.actions button{padding:8px}#origin{font-size:11px}.summary{grid-template-columns: .8fr 1fr 1fr 1fr 1fr}}
+@media print{body{background:white;color:black;font-size:11pt}main{padding:0}header{min-height:45px}.hero{padding:12px 0}h1{font-size:24pt}.hero p,footer,.hero-actions,.workspace,.actions,.group,#files,.local,#ribbon{display:none!important}#paper{display:block}#paper article{break-inside:avoid;padding:9px 0;border-bottom:1px solid #ddd}#paper p{font-size:10pt}#paper h3{margin:0 0 4px;font-size:12pt}.summary strong{font-size:17pt}.summary button{padding-block:3px}.meta{margin-block:10px}.summary button[aria-pressed=true] .label{text-decoration:none}#scope{font-size:9pt}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 42 36"><path d="M1 34 19 2h7L8 34Zm12 0 9-16 4 7-5 9ZM28 6l13 28h-8l-9-20Z" fill="currentColor"/></svg>Adam Labs</div><div class="edition">01 &nbsp; / &nbsp; CANCELLATIONS</div><div class="local"><i></i> Offline · v1.0</div></header>
+<noscript>Open in a browser with JavaScript enabled. This checker runs locally.</noscript>
+<section class="hero"><div><h1>Did billing stop on time?</h1>
+<p>Compare cancellation promises with subscription records. Separate paid renewals from scheduled endings and gaps in the evidence.</p></div>
+<div class="hero-actions"><button id="open" class="main">Check local files <span>↗</span></button><button id="sample" hidden>Back to example</button></div></section>
+<section id="files" hidden aria-label="Local checker">
+<h2>Check two local CSV files</h2>
+<p>Use only authorised, pseudonymous exports in the exact format below. Keep names, transcripts, account IDs, payment data and API keys out. Nothing is uploaded or saved by this page.</p>
+<div class="fields">
+<label>01 &nbsp; Promises<input type="file" id="promises" accept=".csv,text/csv"></label>
+<label>02 &nbsp; Billing observations<input type="file" id="billing" accept=".csv,text/csv"></label>
+<label>Independent promise count<input type="number" id="expected" min="1" max="25000" placeholder="e.g. 100" step="1"></label>
+<label>Review cutoff, UTC<input type="text" id="asof" autocomplete="off" spellcheck="false" placeholder="2026-12-12T10:00:00Z"></label>
+</div>
+<details><summary>Format, sample files and evidence rules</summary>
+<p>Download a pair to try with <strong>8</strong> promises at <strong>2026-12-12T10:00:00Z</strong>. Full format and the optional Stripe export converter are in the source kit.</p>
+<div class="flex"><button id="templateP">Promises CSV</button><button id="templateB">Billing CSV</button></div>
+<p>Label what was promised independently, before reviewing billing. Use one random 16–64 character lowercase hexadecimal case token per promise. Reuse it for the same case in the second file. Paste the expected count from the original support system. Use whole-second UTC timestamps and a cutoff at or after the last observation.</p>
+<code>case_token,promised_at,mode,effective_at</code>
+<p>Use immediate with matching times, or period_end with a later promised end. Resolve customer time zones first. Exclude ambiguous wording only under a documented rule and count exclusions separately.</p>
+<code>case_token,observed_at,status,scheduled_at,ended_at,renewal_at,coverage,reversed</code>
+<p>Use Stripe status, a scheduled cancellation time, actual end time and first confirmed paid renewal period start on or after the promised end. Leave absent optional times blank. A final invoice alone is insufficient. Mark coverage complete only after verifying all relevant histories through observation, otherwise incomplete. For subsequent changes use yes, no or unknown. Use one snapshot per case. Maximum 5 MiB and 25,000 rows per file.</p>
+</details>
+<div class="flex"><button id="run" class="main">Run audit</button><button id="clear">Clear files and report</button></div>
+<p id="error" role="alert" hidden></p>
+</section>
+<section id="audit" aria-label="Audit findings">
+<div class="strip"><span id="origin"></span><div class="group" id="versions"><button id="before" aria-pressed="true">Original</button><button id="after" aria-pressed="false">Corrected example</button></div></div>
+<div id="summary" class="summary" aria-label="Filter by verdict"></div>
+<div id="ribbon" aria-hidden="true"></div>
+<div class="meta"><span id="count" aria-live="polite"></span><span id="cutoff"></span></div>
+<div class="workspace"><section class="list" aria-label="Cases"><div class="thead"><span>Row</span><span>Result</span><span>Finding</span></div><div id="rows"></div></section>
+<aside id="detail" aria-live="polite"></aside></div>
+<div id="paper"></div>
+<p id="scope"></p>
+<div class="flex actions"><button id="save">Report JSON</button><button id="share">Counts only · TXT</button><button id="print">Print report</button></div>
+</section>
+<footer><div><h2>Independent cancellation audit</h2><p>€1,000 for one workflow, up to 100 labelled promises and one recheck. Five business days for the initial report after written agreement and complete inputs. Taxes as applicable. No automatic renewal.</p></div>
+<div><div class="kicker">REQUEST A FIT CHECK</div><p>Adam Zeraiki · Adam Labs<br><a href="mailto:adamzeraiki+adamlabs@gmail.com?subject=Cancellation%20audit">adamzeraiki+adamlabs@gmail.com</a><br>Send volume and platform names only.</p></div></footer>
+</main><script>/*
+ * Adam Labs · offline cancellation reconciliation
+ * Deterministic, clock-free and deliberately limited to the paired exports.
+ * Public findings contain only a promise row number and fixed-vocabulary text.
+ */
+(function install(root) {
+  'use strict';
+  const PROMISE_HEADER = 'case_token,promised_at,mode,effective_at';
+  const BILLING_HEADER = 'case_token,observed_at,status,scheduled_at,ended_at,renewal_at,coverage,reversed';
+  const MAX_ROWS = 25000;
+  const MAX_BYTES = 5 * 1024 * 1024;
+  const GRACE = 15 * 60 * 1000;
+  const MAX_AGE = 24 * 60 * 60 * 1000;
+  const STATES = new Set(['active', 'trialing', 'canceled', 'paused', 'past_due',
+    'unpaid', 'incomplete', 'incomplete_expired', 'unknown']);
+  const SECOND = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+  const MILLISECOND = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+  const TOKEN = /^[a-f0-9]{16,64}$/;
+
+  // Never interpolate user-controlled values in an exception or a finding.
+  function requireValid(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  function instant(value, location, cutoff = false) {
+    const message = location + ' requires a real UTC timestamp in YYYY-MM-DDTHH:mm:ssZ format.';
+    requireValid(typeof value === 'string' && value.length <= 24, message);
+    const seconds = SECOND.test(value);
+    requireValid((seconds || (cutoff && MILLISECOND.test(value))) && !value.startsWith('0000-'), message);
+    const ms = Date.parse(value);
+    // Round-trip to exclude normalized dates, 24:00 and impossible calendar days.
+    requireValid(Number.isFinite(ms) && new Date(ms).toISOString() ===
+      (seconds ? value.slice(0, -1) + '.000Z' : value), message);
+    return ms;
+  }
+
+  // This is a narrow transfer format. All valid cells have an ASCII alphabet
+  // with no embedded commas, quotes or line breaks. Validate before splitting
+  // large fields and before attempting to interpret any cell.
+  function readCSV(source, label, header, accept) {
+    requireValid(typeof source === 'string', label + ' must be CSV text.');
+    const bom = source.charCodeAt(0) === 0xfeff;
+    requireValid(source.length + (bom ? 2 : 0) <= MAX_BYTES, label + ' exceeds 5 MiB.');
+    const text = bom ? source.slice(1) : source;
+    requireValid(!/[^\x20-\x7e\n\r]/.test(text), label + ' contains unsupported characters.');
+    const width = header.split(',').length;
+    let start = 0;
+    let row = 0;
+    while (start < text.length) {
+      const newline = text.indexOf('\n', start);
+      let end = newline === -1 ? text.length : newline;
+      if (newline !== -1 && text.charAt(end - 1) === '\r') end--;
+      const location = label + (row === 0 ? ' header' : ' row ' + row);
+      requireValid(row <= MAX_ROWS, label + ' exceeds 25,000 data rows.');
+      requireValid(end > start && end - start <= 512, location + ' is blank or too long.');
+      const line = text.slice(start, end);
+      requireValid(!line.includes('\r'), location + ' has an invalid line break.');
+      const fields = line.split(',');
+      requireValid(fields.length === width, location + ' has the wrong number of columns.');
+      for (let i = 0; i < fields.length; i++) {
+        const cell = fields[i];
+        if (cell.includes('"')) {
+          requireValid(/^"[^"]*"$/.test(cell), location + ' has invalid quoting.');
+          fields[i] = cell.slice(1, -1);
+        }
+      }
+      if (!row) {
+        requireValid(fields.join(',') === header, label + ' requires this exact header: ' + header);
+      } else {
+        requireValid(TOKEN.test(fields[0]), location + ' requires a 16–64 character lowercase hexadecimal case token.');
+        accept(fields, row, location);
+      }
+      row++;
+      start = newline === -1 ? text.length : newline + 1;
+    }
+    requireValid(row > 0, label + ' requires a header.');
+  }
+
+  function evaluate(p, b, cutoff) {
+    const result = (status, code, reason, next) => ({row: p.row, status, code, reason, next});
+    const review = (code, reason, next) => result('review', code, reason, next);
+    const flag = (code, reason, next) => result('flagged', code, reason, next);
+    const pending = (code, reason, next) => result('pending', code, reason, next);
+    if (!b) return review('NO_SNAPSHOT',
+      'No billing snapshot links to this promise.',
+      'Check the mapping and export scope before drawing a conclusion.');
+    if (b.duplicate) return review('DUPLICATE_SNAPSHOT',
+      'More than one billing row links to this promise.',
+      'Resolve the conflicting or repeated snapshots in the source system.');
+    if (b.observed < p.promised) return review('BEFORE_PROMISE',
+      'The snapshot predates the promise.',
+      'Export a snapshot that covers the promise.');
+    if (cutoff - b.observed > MAX_AGE) return review('STALE_SNAPSHOT',
+      'The snapshot is over 24 hours older than the audit cutoff.',
+      'Refresh the snapshot and the associated event history.');
+    if (b.reversed === 'yes') return review('REVERSAL',
+      'A later instruction may have superseded the cancellation.',
+      'Confirm its timing and authorisation against the customer history.');
+    if (b.reversed === 'unknown') return review('REVERSAL_UNKNOWN',
+      'Later customer instructions have not been checked.',
+      'Check for an authorised change or reactivation.');
+    if (b.coverage !== 'complete') return review('PARTIAL_COVERAGE',
+      'The billing history or subscription evidence is incomplete.',
+      'Reconcile the export window, subscription mapping and renewal evidence.');
+    if (b.renewal !== null && b.renewal < p.effective) return review('RENEWAL_WINDOW',
+      'The supplied renewal falls before the promised end.',
+      'Check the service period start and exclude earlier renewals.');
+    if (b.renewal !== null) return flag('RENEWAL_AFTER_END',
+      'A paid renewal period starts at or after the promised end.',
+      'Check the subscription, invoice lines, later instructions and any credits.');
+    if ((b.status === 'canceled') !== (b.ended !== null) ||
+        (b.ended !== null && b.scheduled !== null)) return review('CONFLICTING_STATE',
+      'Status, actual end and current schedule do not agree.',
+      'Verify the latest subscription object and distinguish a request from an actual end.');
+    if (b.ended !== null) {
+      if (b.ended < p.promised - GRACE) return review('PRIOR_END',
+        'The subscription ended before the promise window.',
+        'Verify the linked subscription and the timing of the support confirmation.');
+      if (b.ended < p.effective - GRACE) return flag('ENDED_EARLY',
+        'The subscription ended more than 15 minutes before the promised end.',
+        'Check the promised term, local time conversion and entitlement history.');
+      if (b.ended > p.effective + GRACE) return flag('ENDED_LATE',
+        'The subscription ended more than 15 minutes after the promised end.',
+        'Check execution timing and any intervening renewal.');
+      return result('matched', 'ENDED_ON_TIME',
+        'The recorded end is within 15 minutes of the promise, with no qualifying renewal observed.',
+        'Retain the evidence and recheck when later invoices become available.');
+    }
+    if (b.status !== 'active' && b.status !== 'trialing') return review('AMBIGUOUS_STATUS',
+      'The billing state cannot establish a scheduled or completed cancellation.',
+      'Check the subscription state and the actual end event.');
+    if (b.observed < p.effective + GRACE && cutoff >= p.effective + GRACE) {
+      return review('REFRESH_DUE',
+        'The snapshot stops before the end check is due, but the audit cutoff has passed it.',
+        'Refresh the evidence through the end of the observation window.');
+    }
+    if (b.observed >= p.effective + GRACE) return flag('STILL_ACTIVE',
+      'The subscription remains active or trialing after the promised end and grace period.',
+      'Check the live subscription, event ordering and outstanding changes.');
+    if (b.observed < p.promised + GRACE || b.observed >= p.effective) {
+      return pending('SETTLING',
+        'The request or end is still within the 15-minute observation window.',
+        'Take another snapshot after the observation window.');
+    }
+    if (b.scheduled === null) return flag('MISSING_SCHEDULE',
+      'The subscription has no recorded cancellation schedule.',
+      'Check the cancellation request, schedule and relevant subscription items.');
+    if (b.scheduled !== p.effective) return flag('WRONG_SCHEDULE',
+      'The scheduled end differs from the promised end.',
+      'Compare the period boundary, time zone and customer agreement.');
+    return pending('SCHEDULED',
+      'The schedule agrees with the promise. The actual end is still unverified.',
+      'Recheck the subscription and renewal history 15 minutes after the promised end.');
+  }
+
+  function audit(promisesCSV, billingCSV, options) {
+    requireValid(options && typeof options === 'object' && !Array.isArray(options),
+      'Supply the audit cutoff and an independent promise count.');
+    const cutoff = instant(options.asOf, 'Audit cutoff', true);
+    const expected = options.expected;
+    requireValid(Number.isSafeInteger(expected) && expected >= 1 && expected <= MAX_ROWS,
+      'Expected promise count must be an integer from 1 to 25,000.');
+    const promises = new Map();
+    readCSV(promisesCSV, 'Promises', PROMISE_HEADER, ([token, at, mode, due], row, location) => {
+      requireValid(!promises.has(token), location + ' repeats a promise token. Resolve the duplicate before counting.');
+      const promised = instant(at, location + ' promised_at');
+      const effective = instant(due, location + ' effective_at');
+      requireValid(promised <= cutoff, location + ' postdates the audit cutoff.');
+      requireValid(mode === 'immediate' || mode === 'period_end', location + ' requires immediate or period_end.');
+      requireValid(mode === 'immediate' ? effective === promised : effective > promised,
+        location + ' has an effective time inconsistent with the cancellation mode.');
+      promises.set(token, {row, promised, effective});
+    });
+    requireValid(promises.size === expected,
+      'Promise count differs from the independent expected count. Reconcile the export before auditing.');
+
+    const billing = new Map();
+    const summary = {total: promises.size, matched: 0, flagged: 0, review: 0, pending: 0, unlinked: 0};
+    readCSV(billingCSV, 'Billing', BILLING_HEADER, (fields, row, location) => {
+      const [token, at, status, plan, end, cycle, coverage, reversed] = fields;
+      const observed = instant(at, location + ' observed_at');
+      const scheduled = plan === '' ? null : instant(plan, location + ' scheduled_at');
+      const ended = end === '' ? null : instant(end, location + ' ended_at');
+      const renewal = cycle === '' ? null : instant(cycle, location + ' renewal_at');
+      requireValid(observed <= cutoff, location + ' postdates the audit cutoff.');
+      requireValid(ended === null || ended <= observed, location + ' has an end later than its observation.');
+      requireValid(renewal === null || renewal <= observed, location + ' has a renewal later than its observation.');
+      requireValid(STATES.has(status), location + ' has an unsupported subscription status.');
+      requireValid(coverage === 'complete' || coverage === 'incomplete', location + ' requires complete or incomplete coverage.');
+      requireValid(['yes', 'no', 'unknown'].includes(reversed), location + ' requires yes, no or unknown for reversal.');
+      if (!promises.has(token)) {
+        summary.unlinked++;
+      } else if (billing.has(token)) {
+        billing.set(token, {duplicate: true});
+      } else {
+        billing.set(token, {observed, status, scheduled, ended, renewal, coverage, reversed});
+      }
+    });
+    const rows = [];
+    for (const [token, promise] of promises) {
+      const finding = evaluate(promise, billing.get(token), cutoff);
+      summary[finding.status]++;
+      rows.push(finding);
+    }
+    return {summary, rows};
+  }
+
+  const api = Object.freeze({audit, PROMISE_HEADER, BILLING_HEADER});
+  if (typeof module === 'object' && module && module.exports) module.exports = api;
+  root.AuditEngine = api;
+})(globalThis);
+</script><script>
+(()=>{'use strict';const samples={"promises": "case_token,promised_at,mode,effective_at\n1000000000000001,2026-12-01T10:00:00Z,period_end,2026-12-10T00:00:00Z\n1000000000000002,2026-12-03T16:30:00Z,immediate,2026-12-03T16:30:00Z\n1000000000000003,2026-12-01T12:15:00Z,period_end,2026-12-31T00:00:00Z\n1000000000000004,2026-12-01T09:00:00Z,period_end,2026-12-31T00:00:00Z\n1000000000000005,2026-12-04T10:00:00Z,immediate,2026-12-04T10:00:00Z\n1000000000000006,2026-12-04T08:30:00Z,period_end,2026-12-11T00:00:00Z\n1000000000000007,2026-12-10T12:20:00Z,immediate,2026-12-10T12:20:00Z\n1000000000000008,2026-12-06T08:30:00Z,period_end,2026-12-09T08:00:00Z\n", "billing": "case_token,observed_at,status,scheduled_at,ended_at,renewal_at,coverage,reversed\n1000000000000001,2026-12-12T10:00:00Z,active,,,2026-12-10T00:00:00Z,complete,no\n1000000000000002,2026-12-12T10:00:00Z,canceled,,2026-12-03T16:30:10Z,,complete,no\n1000000000000003,2026-12-12T10:00:00Z,active,2027-01-31T00:00:00Z,,,complete,no\n1000000000000004,2026-12-12T10:00:00Z,active,2026-12-31T00:00:00Z,,,complete,no\n1000000000000005,2026-12-12T10:00:00Z,active,,,,complete,no\n1000000000000006,2026-12-12T10:00:00Z,active,,,,complete,yes\n1000000000000008,2026-12-12T10:00:00Z,canceled,,2026-12-09T08:00:00Z,,complete,no\n", "alternative": "case_token,observed_at,status,scheduled_at,ended_at,renewal_at,coverage,reversed\n1000000000000001,2026-12-12T10:00:00Z,canceled,,2026-12-10T00:00:00Z,,complete,no\n1000000000000002,2026-12-12T10:00:00Z,canceled,,2026-12-03T16:30:10Z,,complete,no\n1000000000000003,2026-12-12T10:00:00Z,active,2026-12-31T00:00:00Z,,,complete,no\n1000000000000004,2026-12-12T10:00:00Z,active,2026-12-31T00:00:00Z,,,complete,no\n1000000000000005,2026-12-12T10:00:00Z,canceled,,2026-12-04T10:00:11Z,,complete,no\n1000000000000006,2026-12-12T10:00:00Z,active,,,,complete,yes\n1000000000000008,2026-12-12T10:00:00Z,canceled,,2026-12-09T08:00:00Z,,complete,no\n"};
+const $=id=>document.getElementById(id);
+const make=(tag,txt,cls='')=>{const el=document.createElement(tag);el.textContent=txt;el.className=cls;return el};
+const names={total:'All',flagged:'Flagged',review:'Review',pending:'Pending',matched:'Matched'};
+const titles={RENEWAL_AFTER_END:'Paid renewal after promise',STILL_ACTIVE:'Subscription still active',SCHEDULED:'Future end scheduled',ENDED_ON_TIME:'Ended on time',WRONG_SCHEDULE:'Wrong scheduled date',REVERSAL:'Later instruction',NO_SNAPSHOT:'Missing billing record',STALE_SNAPSHOT:'Stale billing record',DUPLICATE_SNAPSHOT:'Conflicting records',SETTLING:'Within grace period',MISSING_SCHEDULE:'No scheduled end'};
+const exampleQuotes=['Your subscription ends on 10 December. You won’t be billed for another period.','Your cancellation is effective immediately.','Your plan ends on 31 December.','Your plan ends on 31 December.','I’ve cancelled your plan with immediate effect.','Your subscription ends on 11 December.','I have cancelled your plan now.','Your subscription ends on 9 December at 08:00 UTC.'];
+const pad=n=>String(n).padStart(2,'0');
+const label=r=>titles[r.code]||r.code[0]+r.code.slice(1).replaceAll('_',' ').toLowerCase();
+let report=null, filter='total', selected=1, page=0, generation=0, size=10;
+function invalidate(){
+  generation++;report=null;$('audit').hidden=true;$('error').hidden=true;
+  for(const id of ['rows','summary','detail','ribbon','paper','count','cutoff','scope','origin'])$(id).replaceChildren();
+  $('run').disabled=false;
+}
+function reset(){
+  invalidate();
+  for(const id of ['promises','billing','expected','asof'])$(id).value='';
+}
+function details(r){
+  selected=r.row;
+  document.querySelectorAll('.row').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.row===selected)));
+  const d=$('detail');
+  d.replaceChildren(make('div','ROW '+pad(r.row)+'   /   '+names[r.status].toUpperCase(),'eyebrow '+r.status),make('h3',label(r)),make('p',r.reason));
+  if(report.source!=='local'){
+    const q=make('div','','support');
+    q.append(make('h4','Fictional confirmation'),make('p','“'+exampleQuotes[r.row-1]+'”'));
+    d.append(q);
+  }
+  d.append(make('h4','What to check next'),make('p',r.next));
+}
+function drawList(){
+  const all=filter==='total'?report.rows:report.rows.filter(r=>r.status===filter);
+  const view=all.slice(page*size,(page+1)*size);
+  $('rows').replaceChildren();$('detail').replaceChildren();
+  $('count').textContent=all.length?'Showing '+(page*size+1)+'–'+(page*size+view.length)+' of '+all.length+' · '+names[filter]:'No rows · '+names[filter];
+  if(!view.length){
+    $('rows').append(make('p','No cases in this group.','empty'));
+    $('detail').append(make('p','Select another result to see its evidence.'));
+  }
+  for(const r of view){
+    const row=make('button','','row');row.dataset.row=r.row;
+    row.append(make('span',pad(r.row)),make('span',names[r.status],r.status),make('span',label(r)));
+    row.onclick=()=>details(r);$('rows').append(row);
+  }
+  if(all.length>size){
+    const nav=make('div','','pager');
+    for(const move of [-1,1]){
+      const btn=make('button',move<0?'Previous':'Next');
+      btn.disabled=move<0?page===0:(page+1)*size>=all.length;
+      btn.onclick=()=>{page+=move;drawList();$('rows').querySelector('button').focus()};nav.append(btn);
+    }
+    $('rows').append(nav);
+  }
+  if(view.length)details(view.find(r=>r.row===selected)||view[0]);
+  for(const k of Object.keys(names))$('f-'+k).setAttribute('aria-pressed',String(k===filter));
+}
+function show(data,opts,source){
+  filter='total';page=0;selected=(data.rows.find(r=>r.status==='flagged')||data.rows.find(r=>r.status==='review')||data.rows[0]).row;
+  report={version:'1.0',source,asOf:opts.asOf,expected:opts.expected,...data};
+  $('audit').hidden=false;$('versions').hidden=source==='local';
+  $('before').setAttribute('aria-pressed',String(source==='synthetic-original'));
+  $('after').setAttribute('aria-pressed',String(source==='synthetic-alternative'));
+  $('origin').textContent=source==='local'?'LOCAL FILES · UNVERIFIED INPUTS':source==='synthetic-original'?'SYNTHETIC EXAMPLE · ORIGINAL':'SYNTHETIC EXAMPLE · ALTERNATIVE';
+  const s=data.summary;
+  $('summary').replaceChildren();$('ribbon').replaceChildren();
+  for(const [k,v] of Object.entries(names)){
+    const b=make('button','');b.id='f-'+k;
+    const lab=make('span',v,'label');
+    if(k!=='total'){
+      lab.prepend(make('i','','dot '+k));
+      if(s[k]){const mark=make('span','',k);mark.style.flex=String(s[k]);$('ribbon').append(mark)}
+    }
+    b.append(lab,make('strong',s[k]));b.onclick=()=>{filter=k;page=0;drawList()};$('summary').append(b);
+  }
+  $('cutoff').textContent=report.asOf.replace('T',' ').replace('Z',' UTC');
+  $('scope').textContent=(source==='synthetic-alternative'?'This hypothetical alternative replaces three billing records. It cannot undo a real renewal. ':'')+
+    s.unlinked+' unlinked billing rows. Findings reflect supplied evidence only. Confirm each discrepancy before acting. JSON includes all rows. Printing is limited to 250 rows. No subscription has been changed.';
+  drawList();
+}
+function example(alt){
+  reset();$('files').hidden=true;$('sample').hidden=true;$('open').hidden=false;
+  const opts={asOf:'2026-12-12T10:00:00Z',expected:8};
+  show(AuditEngine.audit(samples.promises,alt?samples.alternative:samples.billing,opts),opts,alt?'synthetic-alternative':'synthetic-original');
+}
+function download(name,data,type){
+  const href=URL.createObjectURL(new Blob([data],{type})),a=make('a','');a.href=href;a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+function fail(msg){$('error').textContent=msg;$('error').hidden=false;$('run').disabled=false}
+$('before').onclick=$('sample').onclick=()=>example(false);
+$('after').onclick=()=>example(true);
+$('open').onclick=()=>{reset();$('files').hidden=false;$('sample').hidden=false;$('open').hidden=true;$('promises').focus()};
+$('clear').onclick=reset;
+$('templateP').onclick=()=>download('example-promises.csv',samples.promises,'text/csv');
+$('templateB').onclick=()=>download('example-billing.csv',samples.billing,'text/csv');
+for(const id of ['promises','billing','expected','asof']){
+  $(id).oninput=invalidate;$(id).onchange=invalidate;
+}
+$('run').onclick=async()=>{
+  invalidate();const ticket=generation;
+  const files=[$('promises').files[0],$('billing').files[0]];
+  if(!files.every(Boolean))return fail('Choose both CSV files first.');
+  if(files.some(f=>f.size>5242880))return fail('Each file must be 5 MiB or smaller.');
+  const opts={expected:Number($('expected').value),asOf:$('asof').value.trim()};
+  $('run').disabled=true;let csv;
+  try{csv=await Promise.all(files.map(f=>f.text()))}
+  catch{if(ticket===generation)fail('The browser could not read both files. Choose local CSVs and retry.');return}
+  if(ticket!==generation)return;
+  $('run').disabled=false;
+  try{
+    const result=AuditEngine.audit(csv[0],csv[1],opts);
+    const norm=s=>s.replace(/^\uFEFF/,'').replaceAll('\r','').replaceAll('"','').trim();
+    const isExample=norm(csv[0])===norm(samples.promises);
+    const source=isExample&&norm(csv[1])===norm(samples.billing)?'synthetic-original':isExample&&norm(csv[1])===norm(samples.alternative)?'synthetic-alternative':'local';
+    show(result,opts,source);
+    if(source!=='local') $('versions').hidden=true;
+  }catch(e){fail(e.message)}
+};
+$('save').onclick=()=>{if(report)download('audit-'+report.source+'.json',JSON.stringify(report,null,2)+'\n','application/json')};
+$('share').onclick=()=>{
+  if(!report)return;
+  const data=['Adam Labs | cancellation audit v1.0',report.source,'Counts only. No defect or savings claim.',...Object.entries(report.summary).map(([k,v])=>k+' '+v)];
+  download('counts-'+report.source+'.txt',data.join('\n')+'\n','text/plain')
+};
+function paper(){
+  if(!report)return;
+  $('paper').replaceChildren(make('p','Cohort of '+report.rows.length+' promises · '+report.source));
+  for(const r of report.rows.slice(0,250)){
+    const item=make('article','');
+    item.append(make('h3',pad(r.row)+' · '+names[r.status]+' · '+label(r)),make('p',r.reason+' '+r.next));
+    $('paper').append(item);
+  }
+  if(report.rows.length>250)$('paper').prepend(make('p','Print preview limited to the first 250 rows. Use the complete JSON report for all findings.'));
+}
+window.addEventListener('beforeprint',paper);
+window.addEventListener('afterprint',()=>$('paper').replaceChildren());
+$('print').onclick=()=>{if(report){paper();window.print()}};
+example(false);
+
+})();
+</script></body></html>

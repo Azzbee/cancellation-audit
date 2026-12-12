@@ -1,0 +1,7 @@
+case_ref,subscription_id,promised_at,mode,effective_at
+case01,sub_Example1,2026-12-01T10:00:00Z,immediate,2026-12-01T10:00:00Z
+case02,sub_Example2,2026-12-01T10:00:00Z,immediate,2026-12-01T10:00:00Z
+case03,sub_Example3,2026-12-01T10:00:00Z,period_end,2026-12-31T12:00:00Z
+case04,sub_Example4,2026-12-01T10:00:00Z,period_end,2026-12-03T11:00:00Z
+case05,sub_Example5,2026-12-01T10:00:00Z,immediate,2026-12-01T10:00:00Z
+case06,sub_Example6,2026-12-01T10:00:00Z,immediate,2026-12-01T10:00:00Z

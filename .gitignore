@@ -1,0 +1,14 @@
+private/
+*.key
+*.env
+.env*
+trial-output/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.csv
+*.json
+!demo/**/*.csv
+!demo/**/*.json
+.test-deps/
